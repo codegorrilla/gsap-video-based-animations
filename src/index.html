@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0"
+		/>
+		<title>GSAP Drag-to-Play Video</title>
+
+		<link
+			rel="preconnect"
+			href="https://fonts.googleapis.com"
+		/>
+		<link
+			rel="preconnect"
+			href="https://fonts.gstatic.com"
+			crossorigin
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<section class="hero drag-container">
+			<video
+				src="./assets/video.mp4"
+				id="video-player"
+				loop
+				muted
+			>
+				Your browser does not support the video tag
+			</video>
+			<h2
+				id="hero-title"
+				class="inter-black hero-title"
+			>
+				Nature awaits you
+			</h2>
+			<span class="hero-guide--text"
+				>drag the below play button in any direction to play the video</span
+			>
+			<div
+				id="drag-box"
+				class="drag-box"
+			>
+				<button id="drag-box-btn">
+					<svg
+						width="24"
+						height="24"
+						viewBox="0 0 60 60"
+					>
+						<!-- This is the single path that GSAP will morph -->
+						<path
+							id="play-pause-path"
+							fill="currentColor"
+							d="M20 15 L45 30 L20 45 Z"
+						/>
+					</svg>
+				</button>
+			</div>
+		</section>
+
+		<section class="red">
+			<hgroup class="red-section--header">
+				<h2 class="red-section--title">journey</h2>
+				<span class="split-red--text">
+					Life is changing, <br />only desire is absolute serenity
+				</span>
+				<div class="masked-video--wrapper">
+					<div class="overlay"></div>
+					<video
+						muted
+						class="masked-video--player"
+					>
+						<source
+							src="./assets/video3.mp4"
+							type="video/mp4"
+						/>
+					</video>
+				</div>
+			</hgroup>
+		</section>
+		<section class="salmon">
+			<svg viewBox="0 0 500 200">
+				<!-- The path along which the circle will be dragged -->
+				<path
+					id="motion-path"
+					fill="none"
+					stroke="#666"
+					stroke-width="2"
+					d="M10 100 C 100 0, 400 0, 490 100"
+				/>
+				<!-- The shape to be dragged along the path -->
+				<circle
+					id="dragger"
+					r="10"
+					cx="10"
+					cy="100"
+					fill="#4caf50"
+					style="cursor: grab"
+				/>
+			</svg>
+
+			<video
+				id="video-player--salmon"
+				src="./assets/video2.mp4"
+				controls
+				muted
+			></video>
+		</section>
+		<script
+			type="module"
+			src="./js/app.js"
+		></script>
+	</body>
+</html>
